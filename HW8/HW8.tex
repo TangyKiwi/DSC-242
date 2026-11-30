@@ -1,0 +1,223 @@
+%! Author = Kevin Lin
+%! Date = 11/23/2026
+
+% Preamble
+\documentclass[11pt,a4paper,margin=1in]{article}
+
+% Packages
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{pdfpages}
+
+\title{HW 8}
+\author{Kevin Lin}
+\date{11/23/2026}
+
+% Document
+\begin{document}
+\maketitle
+
+\section{}
+
+\section{}
+Let $H(u)=(\psi^*)^{-1}(u)$, where the inverse is interpreted as the increasing 
+generalized inverse if needed. We first extend the maximal inequality from Lecture 16 
+to the given increment condition. Suppose $Y_1,\ldots,Y_m$ satisfy
+\[
+\log E e^{\lambda Y_j/r}\leq\psi(\lambda),\qquad \lambda\geq0,
+\]
+for some $r>0$. For any $\lambda>0$, Jensen's inequality and the bound $\max_j e^{\lambda Y_j/r}\leq\sum_j e^{\lambda Y_j/r}$ imply
+\begin{align*}
+\frac{\lambda}{r}E\max_{1\leq j\leq m}Y_j
+&\leq \log E\exp\left(\frac{\lambda}{r}\max_jY_j\right)\\
+&\leq \log\sum_{j=1}^m E e^{\lambda Y_j/r}
+\leq \log m+\psi(\lambda)
+\end{align*}
+Rearranging and taking the supremum over $\lambda\geq0$ gives
+\[
+\psi^*\left(\frac1rE\max_jY_j\right)\leq\log m,
+\qquad\text{and hence}\qquad
+E\max_jY_j\leq rH(\log m)
+\]
+by the monotonicity of $\psi^*$ on $[0,\infty)$. If $r=0$, the increments vanish 
+almost surely, so the same estimate holds trivially.\\
+
+\noindent
+We now apply the chaining argument of Lecture 17. First assume $T$ is finite. 
+Set $\epsilon_k=2^{-k}$ and choose minimal $\epsilon_k$-nets $\mathcal N_k$ of $T$. 
+Take integers $A<B$ such that $\mathcal N_A=\{t_0\}$ and $\mathcal N_B=T$. For each 
+$t\in T$, let $\pi_k(t)\in\mathcal N_k$ satisfy $d(t,\pi_k(t))\leq\epsilon_k$. By telescoping,
+\[
+X_t-X_{t_0}=\sum_{k=A+1}^{B}
+\bigl(X_{\pi_k(t)}-X_{\pi_{k-1}(t)}\bigr)
+\]
+For each $k$, the triangle inequality shows that
+\[
+d\bigl(\pi_k(t),\pi_{k-1}(t)\bigr)
+\leq\epsilon_k+\epsilon_{k-1}=3\epsilon_k
+\]
+There are at most $|\mathcal N_k||\mathcal N_{k-1}|$ possible pairs of net points 
+in the $k$th increment. Since covering numbers are nondecreasing as the radius decreases,
+\[
+|\mathcal N_k||\mathcal N_{k-1}|
+\leq N(T,d,\epsilon_k)^2
+\]
+For a pair $s,u$ at distance $r=d(s,u)\leq3\epsilon_k$, the hypothesis gives
+\[
+\log E e^{\lambda(X_s-X_u)/(3\epsilon_k)}
+=\log E e^{(\lambda r/(3\epsilon_k))(X_s-X_u)/r}
+\leq\psi\left(\frac{\lambda r}{3\epsilon_k}\right)
+\leq\psi(\lambda)
+\]
+because $\psi$ is increasing. Therefore the maximal inequality just proved applies 
+to the increments at scale $k$, and yields
+\begin{align*}
+E\sup_{t\in T}\bigl(X_{\pi_k(t)}-X_{\pi_{k-1}(t)}\bigr)
+&\leq3\epsilon_k H\left(\log(|\mathcal N_k||\mathcal N_{k-1}|)\right)\\
+&\leq3\epsilon_k H\left(2\log N(T,d,\epsilon_k)\right)
+\end{align*}
+Using $EX_{t_0}=0$, the supremum of a sum is bounded by the sum of suprema. Thus
+\[
+E\sup_{t\in T}X_t
+\leq3\sum_{k=A+1}^{B}\epsilon_k
+H\left(2\log N(T,d,\epsilon_k)\right)
+\]
+Define $g(\epsilon)=H(2\log N(T,d,\epsilon))$. Because $N(T,d,\epsilon)$ is 
+nonincreasing in $\epsilon$ and $H$ is increasing, $g$ is nonincreasing. Hence, for each $k$,
+\[
+\int_{\epsilon_k/2}^{\epsilon_k}g(\epsilon)\,d\epsilon
+\geq \frac{\epsilon_k}{2}g(\epsilon_k)
+\]
+The intervals $(\epsilon_k/2,\epsilon_k]$ are disjoint, so
+\begin{align*}
+E\sup_{t\in T}X_t
+&\leq6\sum_{k=A+1}^{B}
+\int_{\epsilon_k/2}^{\epsilon_k}g(\epsilon)\,d\epsilon\\
+&\leq6\int_0^\infty (\psi^*)^{-1}\left(2\log N(T,d,\epsilon)\right)\,d\epsilon
+\end{align*}
+Finally, if $T$ is infinite, separability supplies a countable set $T_0=\{t_1,t_2,\ldots\}$ 
+for which $\sup_{t\in T}X_t=\sup_{t\in T_0}X_t$ almost surely. Apply the finite-set 
+bound to $T_m=\{t_1,\ldots,t_m\}$, noting $N(T_m,d,\epsilon)\leq N(T,d,\epsilon/2)$ 
+by replacing any external covering centers with points in $T_m$ (which changes the 
+radius by at most a factor of two). The preceding bound gives
+\[
+E\max_{t\in T_m}X_t
+\leq 12\int_0^\infty (\psi^*)^{-1}\left(2\log N(T,d,\epsilon)\right)\,d\epsilon
+\]
+Including a fixed $t_0$ in all $T_m$, the random variables $\max_{t\in T_m}(X_t-X_{t_0})$ 
+increase to $\sup_{t\in T}(X_t-X_{t_0})$ and are nonnegative. Monotone convergence 
+and $EX_{t_0}=0$ then give the desired result with a universal constant $C=12$.
+
+\section{}
+We show both that $n+1$ points can be shattered and that no $n+2$ points can be shattered.\\
+
+\noindent
+\textbf{Lower bound.} Consider the $n+1$ points $x_0=0,x_1=e_1,\ldots,x_n=e_n$ in 
+$\mathbb R^n$, where $e_i$ are the standard basis vectors. Fix any labels $b_0,\ldots,b_n\in\{0,1\}$ 
+and write $s_i=2b_i-1\in\{-1,1\}$. Set
+\[
+c=-s_0,\qquad t_i=s_i-s_0\quad(1\leq i\leq n)
+\]
+Then $x_0^\top t-c=s_0$, and for every $i\geq1$,
+\[
+x_i^\top t-c=t_i+s_0=s_i
+\]
+Consequently $\mathbf 1(x_i^\top t\geq c)=b_i$ for all $i=0,\ldots,n$. Since every 
+binary labeling is realized by a half-space, these points are shattered and
+ $\operatorname{VC}(\mathcal F)\geq n+1$.\\
+
+\noindent
+\textbf{Upper bound.} Take any $n+2$ points $x_1,\ldots,x_{n+2}\in\mathbb R^n$. 
+The $n+2$ vectors $(x_i,1)\in\mathbb R^{n+1}$ are linearly dependent, so there exist 
+coefficients $a_i$, not all zero, satisfying
+\[
+\sum_{i=1}^{n+2}a_ix_i=0,\qquad
+\sum_{i=1}^{n+2}a_i=0
+\]
+Let $I_+=\{i:a_i>0\}$ and $I_-=\{i:a_i<0\}$. Both sets are nonempty because the 
+coefficients sum to zero and are not all zero. Write
+\[
+A=\sum_{i\in I_+}a_i=-\sum_{i\in I_-}a_i>0
+\]
+It follows that
+\[
+z=\sum_{i\in I_+}\frac{a_i}{A}x_i
+=\sum_{i\in I_-}\frac{-a_i}{A}x_i,
+\]
+where the coefficients on each side are nonnegative and sum to one. Thus $z$ lies 
+in the convex hulls of both $\{x_i:i\in I_+\}$ and $\{x_i:i\in I_-\}$. Now label 
+the points indexed by $I_+$ with $1$ and those indexed by $I_-$ with $0$ (and label 
+any remaining points arbitrarily). If a half-space $\{x:x^\top t\geq c\}$ realized 
+these labels, then
+\[
+x_i^\top t\geq c\quad(i\in I_+),\qquad
+x_i^\top t<c\quad(i\in I_-)
+\]
+Taking the convex combinations above would imply simultaneously
+\[
+z^\top t\geq c\qquad\text{and}\qquad z^\top t<c
+\]
+a contradiction. Therefore no set of $n+2$ points can be shattered, so $\operatorname{VC}(\mathcal F)\leq n+1$. 
+Combining both bounds gives $\operatorname{VC}(\mathcal F)=n+1$.
+
+\section{}
+\begin{enumerate}[(a)]
+    \item For any $s=(s_1,s_2)$ and $t=(t_1,t_2)$ in $T$, the 1-Lipschitz assumption gives
+    \[
+        \phi(t_2)-\phi(s_2)\leq |t_2-s_2|
+        =\max\{t_2-s_2,\,s_2-t_2\}
+    \]
+    Therefore
+    \begin{align*}
+        &\sup_{t\in T}(t_1+\phi(t_2))
+        +\sup_{s\in T}(s_1-\phi(s_2))\\
+        &\quad=\sup_{s,t\in T}\bigl(t_1+s_1+\phi(t_2)-\phi(s_2)\bigr)\\
+        &\quad\leq\sup_{s,t\in T}\bigl(t_1+s_1+|t_2-s_2|\bigr)\\
+        &\quad=\max\left\{
+        \sup_{s,t\in T}(t_1+t_2+s_1-s_2),
+        \sup_{s,t\in T}(t_1-t_2+s_1+s_2)
+    \right\}\\
+    &\quad=\sup_{t\in T}(t_1+t_2)+\sup_{s\in T}(s_1-s_2)
+    \end{align*}
+    The final equality holds because the two expressions inside the maximum are 
+    equal after interchanging $s$ and $t$.
+    \item We replace the Lipschitz functions one coordinate at a time. For $k=0,\ldots,n$, let
+    \[
+        F_k=E\sup_{t\in T}\left(\sum_{i=1}^k\epsilon_i t_i
+        +\sum_{i=k+1}^n\epsilon_i\phi_i(t_i)\right)
+    \]
+    Now fix $k$ and condition on $\{\epsilon_i:i\ne k\}$. For every $t\in T$, define
+    \[
+        a(t)=\sum_{i<k}\epsilon_i t_i+\sum_{i>k}\epsilon_i\phi_i(t_i),
+        \qquad
+        S=\{(a(t),t_k):t\in T\}\subseteq\mathbb R^2
+    \]
+    Because $T$ is bounded and each $\phi_i$ is 1-Lipschitz, $S$ is bounded. 
+    Applying part (a) to the set $S$ and $\phi_k$ gives
+    \begin{align*}
+        &\sup_{t\in T}\bigl(a(t)+\phi_k(t_k)\bigr)
+        +\sup_{t\in T}\bigl(a(t)-\phi_k(t_k)\bigr)\\
+        &\qquad\leq\sup_{t\in T}\bigl(a(t)+t_k\bigr)
+        +\sup_{t\in T}\bigl(a(t)-t_k\bigr)
+    \end{align*}
+    Since $\epsilon_k$ is an independent Rademacher variable, averaging the two 
+    possible signs and dividing by $2$ yields
+    \[
+        E_{\epsilon_k}\sup_{t\in T}\bigl(a(t)+\epsilon_k\phi_k(t_k)\bigr)
+        \leq E_{\epsilon_k}\sup_{t\in T}\bigl(a(t)+\epsilon_k t_k\bigr).
+    \]
+    Averaging over all remaining signs gives $F_{k-1}\leq F_k$; iterating 
+    over $k=1,\ldots,n$ yields
+    \[
+        E\sup_{t\in T}\sum_{i=1}^n\epsilon_i\phi_i(t_i)
+        =F_0\leq F_n
+        =E\sup_{t\in T}\sum_{i=1}^n\epsilon_i t_i,
+    \]
+    which is the Talagrand contraction principle. No condition $\phi_i(0)=0$ is needed, 
+    since an additive constant in $\phi_i$ contributes $\epsilon_i$ times a constant 
+    independent of $t$ and has mean zero.
+\end{enumerate}
+\section{}
+
+\end{document}
